@@ -1,26 +1,28 @@
 #include <stdio.h>
 
-int f(int ooo) {
-    static int ss = 0;
-    ss += ooo;
-    return ss;
+int add_to_running_total(int value) {
+    static int running_total = 0;
+
+    running_total += value;
+    return running_total;
 }
 
 int main(void) {
-    int ne, aa = 0;
+    int limit_count = 0;
+    int current_total = 0;
 
-    scanf("%d", &ne);
+    scanf("%d", &limit_count);
 
-    if (ne < 1 || ne > 10) {
+    if (limit_count < 1 || limit_count > 10) {
         printf("NG");
         return 0;
     }
-    int aa = 0;
 
-    for (int ox = 1; ox <= ne; ox++) {
-        aa = f(ox * 2);
+    for (int step_index = 1; step_index <= limit_count; step_index++) {
+        int even_number = step_index * 2;//aaaaaaa
+        current_total = add_to_running_total(even_number); //aaaaaaa
     }
 
-    printf("%d", aa);
+    printf("%d", current_total);
     return 0;
 }
